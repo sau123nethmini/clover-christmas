@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clover Studio Christmas Special</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@1,500;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/logo.png">
+</head>
+<body>
+
+<div class="stripe"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><img src="images/logo.png" alt="Clover Studio logo"><span>Clover Studio</span></a>
+  <nav><a href="#prices">Prices</a><a href="#designs">Designs</a><a href="#how">How to order</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn-red" href="#designs" style="min-height:40px;padding:8px 16px;font-size:14px">Choose a design</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="script">Clover Studio's</span>
+    <h1>Christmas<br>Special</h1>
+    <p>Custom digital greeting cards and invitation cards, made just for you. Browse the designs, pick your favourite, and we'll personalise it with your names, photos and message.</p>
+    <div class="ctas"><a class="btn btn-red" href="#designs">Browse designs</a><a class="btn btn-ghost" href="#prices">See prices</a></div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</div></section>
+
+<section class="prices" id="prices"><div class="wrap">
+  <h2>Four ways to say Merry Christmas</h2>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<section class="designs" id="designs"><div class="wrap">
+  <div class="dhead">
+    <div><h2>Pick your design</h2><p>Tap any card to see it bigger and add your details.</p></div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Filter designs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">The cards show sample names and dates. Your card is made with your own names, message, photos and event details.</p>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>How to order</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Choose a design</h3><p>Pick a card above and note its design code, like GC-01.</p></div>
+    <div class="step"><i>2</i><h3>Add your details</h3><p>Fill in names, your message and event details. For photo cards, have your photo ready.</p></div>
+    <div class="step"><i>3</i><h3>Send us a DM</h3><p>Copy your order and send it to @cloverstudio.lk on Instagram or Facebook.</p></div>
+    <div class="step"><i>4</i><h3>Get your card</h3><p>We customise it, send a preview for your OK, then deliver the final digital card.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="script">DM to order</span>
+  <h2>@cloverstudio.lk</h2>
+  <div class="links">
+    <a class="btn btn-red" href="https://ig.me/m/cloverstudio.lk" target="_blank" rel="noopener">Message on Instagram</a>
+    <a class="btn btn-green" href="https://www.facebook.com/profile.php?id=61597718192854" target="_blank" rel="noopener">Facebook page</a>
+    <a class="btn btn-ghost" href="mailto:thirandiadikaram@gmail.com">Email us</a>
+  </div>
+  <p>Email: thirandiadikaram@gmail.com</p>
+</div></section>
+<footer>© 2026 Clover Studio · Merry Christmas and a Happy New Year</footer>
+<div class="stripe"></div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dl">
+  <div class="big" id="dBig"></div>
+  <form id="oform">
+    <div class="top"><div><h3 id="dTitle">Design</h3><div class="code" id="dCode"></div></div><button type="button" class="close" id="dClose" aria-label="Close">×</button></div>
+    <label>Your name<input id="fName" autocomplete="name" required></label>
+    <label id="lTo">Names on the card<input id="fTo" placeholder="e.g. The Silva family"></label>
+    <div id="evt" class="row">
+      <label>Event<input id="fEvent" placeholder="Christmas party"></label>
+      <label>Date and time<input id="fWhen" placeholder="24 Dec, 7.00 pm"></label>
+      <label style="grid-column:1/-1">Venue<input id="fVenue" placeholder="Venue or address"></label>
+    </div>
+    <label>Your message<textarea id="fMsg" placeholder="Wishing you a joyful Christmas..."></textarea></label>
+    <p class="tip" id="photoTip">Photo card: send your photo with your DM.</p>
+    <div class="acts">
+      <button type="submit" class="btn-red">Copy order and open Instagram</button>
+      <a class="btn btn-ghost" id="mail" href="#">Email this order</a>
+    </div>
+    <p class="ok" id="ok" role="status"></p>
+    <pre class="order" id="orderText"></pre>
+  </form>
+</div></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
