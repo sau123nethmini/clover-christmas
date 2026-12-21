@@ -4,89 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clover Studio Christmas Special</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@1,500;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="Clover Studio's Christmas Special website, a small-business showcase of custom digital greeting cards, photo greeting cards, invitation cards and combo sets. Customers filter designs by category, preview them, and order through WhatsApp with a prefilled message. Cream and clover-green festive look with Santa artwork, falling snow and a Christmas countdown.">
+<meta name="description" content="Custom digital Christmas greeting cards and invitations by Clover Studio. Choose a design and order on WhatsApp.">
 <link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="stripe"></div>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><img src="images/logo.png" alt="Clover Studio logo"><span>Clover Studio</span></a>
-  <nav><a href="#prices">Prices</a><a href="#designs">Designs</a><a href="#how">How to order</a><a href="#contact">Contact</a></nav>
-  <a class="btn btn-red" href="#designs" style="min-height:40px;padding:8px 16px;font-size:14px">Choose a design</a>
-</div></header>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-<section class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="script">Clover Studio's</span>
-    <h1>Christmas<br>Special</h1>
-    <p>Custom digital greeting cards and invitation cards, made just for you. Browse the designs, pick your favourite, and we'll personalise it with your names, photos and message.</p>
-    <div class="ctas"><a class="btn btn-red" href="#designs">Browse designs</a><a class="btn btn-ghost" href="#prices">See prices</a></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><img src="images/logo.png" alt="Clover Studio"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="menu" class="menu">
+      <a href="#prices">Prices</a>
+      <a href="#designs">Designs</a>
+      <a href="#how">How to order</a>
+      <a href="#order" class="btn">Order now</a>
+    </nav>
   </div>
-  <div class="fan" id="fan" aria-hidden="true"></div>
-</div></section>
+</header>
 
-<section class="prices" id="prices"><div class="wrap">
-  <h2>Four ways to say Merry Christmas</h2>
-  <div class="plist" id="plist"></div>
-</div></section>
+<main id="top">
 
-<section class="designs" id="designs"><div class="wrap">
-  <div class="dhead">
-    <div><h2>Pick your design</h2><p>Tap any card to see it bigger and add your details.</p></div>
-    <div class="tabs" id="tabs" role="toolbar" aria-label="Filter designs"></div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <p class="note">The cards show sample names and dates. Your card is made with your own names, message, photos and event details.</p>
-</div></section>
-
-<section class="how" id="how"><div class="wrap">
-  <h2>How to order</h2>
-  <div class="steps">
-    <div class="step"><i>1</i><h3>Choose a design</h3><p>Pick a card above and note its design code, like GC-01.</p></div>
-    <div class="step"><i>2</i><h3>Add your details</h3><p>Fill in names, your message and event details. For photo cards, have your photo ready.</p></div>
-    <div class="step"><i>3</i><h3>Send us a DM</h3><p>Copy your order and send it to @cloverstudio.lk on Instagram or Facebook.</p></div>
-    <div class="step"><i>4</i><h3>Get your card</h3><p>We customise it, send a preview for your OK, then deliver the final digital card.</p></div>
-  </div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <span class="script">DM to order</span>
-  <h2>@cloverstudio.lk</h2>
-  <div class="links">
-    <a class="btn btn-red" href="https://ig.me/m/cloverstudio.lk" target="_blank" rel="noopener">Message on Instagram</a>
-    <a class="btn btn-green" href="https://www.facebook.com/profile.php?id=61597718192854" target="_blank" rel="noopener">Facebook page</a>
-    <a class="btn btn-ghost" href="mailto:thirandiadikaram@gmail.com">Email us</a>
-  </div>
-  <p>Email: thirandiadikaram@gmail.com</p>
-</div></section>
-<footer>© 2026 Clover Studio · Merry Christmas and a Happy New Year</footer>
-<div class="stripe"></div>
-
-<dialog id="dlg" aria-labelledby="dTitle"><div class="dl">
-  <div class="big" id="dBig"></div>
-  <form id="oform">
-    <div class="top"><div><h3 id="dTitle">Design</h3><div class="code" id="dCode"></div></div><button type="button" class="close" id="dClose" aria-label="Close">×</button></div>
-    <label>Your name<input id="fName" autocomplete="name" required></label>
-    <label id="lTo">Names on the card<input id="fTo" placeholder="e.g. The Silva family"></label>
-    <div id="evt" class="row">
-      <label>Event<input id="fEvent" placeholder="Christmas party"></label>
-      <label>Date and time<input id="fWhen" placeholder="24 Dec, 7.00 pm"></label>
-      <label style="grid-column:1/-1">Venue<input id="fVenue" placeholder="Venue or address"></label>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Christmas Special 2026</p>
+    <h1>Celebrate</h1>
+    <p class="sub">the season with <em>Clover Studio</em></p>
+    <p class="lead">Custom digital greeting cards and invitations, made just for you. Pick a design you love, send us your names and photos, and we'll make it yours.</p>
+    <div class="cta">
+      <a href="#designs" class="btn">Browse designs</a>
+      <a href="#prices" class="btn ghost">See prices</a>
     </div>
-    <label>Your message<textarea id="fMsg" placeholder="Wishing you a joyful Christmas..."></textarea></label>
-    <p class="tip" id="photoTip">Photo card: send your photo with your DM.</p>
-    <div class="acts">
-      <button type="submit" class="btn-red">Copy order and open Instagram</button>
-      <a class="btn btn-ghost" id="mail" href="#">Email this order</a>
+    <img class="santa" src="images/santa.jpg" alt="Santa on a sleigh full of gifts">
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div><b id="cd-d">--</b><span>days</span></div>
+      <div><b id="cd-h">--</b><span>hours</span></div>
+      <div><b id="cd-m">--</b><span>minutes</span></div>
+      <div><b id="cd-s">--</b><span>seconds</span></div>
+      <p id="cd-label">until Christmas</p>
     </div>
-    <p class="ok" id="ok" role="status"></p>
-    <pre class="order" id="orderText"></pre>
-  </form>
-</div></dialog>
+  </div>
+</section>
+
+<section id="prices" class="prices band">
+<div class="snow-edge" aria-hidden="true">
+  <svg class="pines left" viewBox="0 0 170 110" aria-hidden="true"><g transform="translate(0,38) scale(.7)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g transform="translate(40,0) scale(1.15)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g transform="translate(105,30) scale(.85)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="translate(150,14)"><path d="M0-9v18M-8-4.5l16 9M-8 4.5l16-9"/></g></svg>
+  <svg class="pines right" viewBox="0 0 170 110" aria-hidden="true"><g transform="translate(0,38) scale(.7)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g transform="translate(40,0) scale(1.15)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g transform="translate(105,30) scale(.85)"><path d="M30 0l9 16h-5l11 16h-6l13 20h-17v10h-10v-10h-17l13-20h-6l11-16h-5z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="translate(150,14)"><path d="M0-9v18M-8-4.5l16 9M-8 4.5l16-9"/></g></svg>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 0H1440V22Q1428 40 1416 22Q1407 44 1398 22Q1380 36 1362 22Q1353 32 1344 22Q1335 44 1326 22Q1311 32 1296 22Q1284 40 1272 22Q1257 36 1242 22Q1233 40 1224 22Q1212 32 1200 22Q1185 40 1170 22Q1158 36 1146 22Q1131 40 1116 22Q1101 32 1086 22Q1071 44 1056 22Q1044 36 1032 22Q1020 44 1008 22Q993 32 978 22Q963 32 948 22Q933 40 918 22Q906 44 894 22Q876 40 858 22Q840 44 822 22Q810 36 798 22Q783 40 768 22Q759 32 750 22Q741 44 732 22Q717 44 702 22Q687 36 672 22Q660 32 648 22Q630 36 612 22Q594 40 576 22Q564 40 552 22Q534 40 516 22Q504 40 492 22Q483 32 474 22Q462 40 450 22Q438 32 426 22Q411 36 396 22Q381 44 366 22Q357 32 348 22Q333 32 318 22Q303 40 288 22Q279 40 270 22Q255 40 240 22Q228 44 216 22Q207 40 198 22Q186 44 174 22Q159 36 144 22Q129 44 114 22Q102 40 90 22Q81 40 72 22Q63 44 54 22Q42 40 30 22Q15 40 0 22Z"/><g class="flakes"><circle cx="1170" cy="37" r="2"/><circle cx="424" cy="47" r="1.5"/><circle cx="232" cy="35" r="1.5"/><circle cx="113" cy="57" r="1.5"/><circle cx="1219" cy="55" r="1.5"/><circle cx="1242" cy="35" r="2.5"/><circle cx="1004" cy="52" r="1.5"/><circle cx="658" cy="35" r="1.5"/><circle cx="1083" cy="43" r="2"/><circle cx="1334" cy="40" r="2"/><circle cx="413" cy="41" r="2"/><circle cx="840" cy="49" r="1.5"/><circle cx="448" cy="47" r="2"/><circle cx="509" cy="54" r="2"/><circle cx="441" cy="49" r="1.5"/><circle cx="64" cy="35" r="2"/><circle cx="518" cy="41" r="2.5"/><circle cx="426" cy="58" r="1.5"/><circle cx="854" cy="42" r="1.5"/><circle cx="665" cy="35" r="2"/><circle cx="1157" cy="37" r="2.5"/><circle cx="825" cy="54" r="2.5"/><circle cx="82" cy="49" r="2"/><circle cx="190" cy="47" r="1.5"/><circle cx="1172" cy="39" r="2"/><circle cx="606" cy="55" r="2"/><circle cx="1315" cy="44" r="2"/><circle cx="1081" cy="40" r="2.5"/><circle cx="1404" cy="42" r="2"/><circle cx="803" cy="49" r="1.5"/><circle cx="573" cy="54" r="2.5"/><circle cx="391" cy="35" r="2"/><circle cx="1268" cy="38" r="2"/><circle cx="1366" cy="35" r="1.5"/><circle cx="1408" cy="54" r="2"/><circle cx="1165" cy="49" r="2.5"/><circle cx="826" cy="46" r="1.5"/><circle cx="6" cy="40" r="1.5"/><circle cx="26" cy="53" r="2"/><circle cx="237" cy="46" r="2"/></g></svg>
+</div>
+  <div class="wrap">
+    <h2>Christmas prices</h2>
+    <div class="price-grid" id="priceGrid"></div>
+  </div>
+</section>
+
+<section id="designs" class="designs">
+  <div class="wrap">
+    <h2>Choose your design</h2>
+    <p class="center muted">Tap a design to preview it, then choose it to order on WhatsApp.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Card categories"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <h2>How to order</h2>
+    <ol class="steps">
+      <li><b>Choose a design</b><span>Pick a card above and note its design code, like GC-01.</span></li>
+      <li><b>Add your details</b><span>Fill in names, your message and event details. For photo cards, have your photo ready.</span></li>
+      <li><b>Send us a message</b><span>Send your order on WhatsApp, or DM @cloverstudio.lk on Instagram or Facebook.</span></li>
+      <li><b>Get your card</b><span>We customise it, send a preview for your OK, then deliver the final digital card.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="order" class="order">
+  <div class="wrap order-in">
+    <div>
+      <h2>Order your card</h2>
+      <p>Fill this in and we'll open WhatsApp with your order ready to send. Photos can be sent in the chat.</p>
+      <p class="contact">WhatsApp: <b>+94 78 690 4508</b></p>
+    </div>
+    <form id="orderForm" class="form" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+
+      <label for="f-cat">Card type</label>
+      <select id="f-cat" name="cat"></select>
+
+      <label for="f-design">Design</label>
+      <select id="f-design" name="design"></select>
+
+      <label for="f-msg">Names or message for the card</label>
+      <textarea id="f-msg" name="msg" rows="3" placeholder="e.g. From the Perera family, Merry Christmas!"></textarea>
+
+      <p class="total">Total: <b id="f-total">Rs. 400</b></p>
+      <a id="sendLink" class="btn wide" href="https://wa.me/94786904508" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <p class="hint" id="formHint"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap dm">
+    <p class="dm-kicker">DM to order</p>
+    <p class="dm-handle">@cloverstudio.lk</p>
+    <div class="dm-btns">
+      <a class="btn red" href="https://ig.me/m/cloverstudio.lk" target="_blank" rel="noopener">Message on Instagram</a>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61597718192854" target="_blank" rel="noopener">Facebook page</a>
+      <a class="btn outline" href="mailto:thirandiadikaram@gmail.com">Email us</a>
+    </div>
+    <p class="dm-small">Email: thirandiadikaram@gmail.com · WhatsApp: +94 78 690 4508</p>
+    <p class="copy">© 2026 Clover Studio · Merry Christmas and a Happy New Year</p>
+  </div>
+  <div class="airmail" aria-hidden="true"></div>
+</footer>
+
+<dialog id="preview" class="preview" aria-labelledby="pv-title">
+  <button class="close" id="pvClose" aria-label="Close preview">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="pv-art" id="pvArt"></div>
+  <div class="pv-info">
+    <p class="muted" id="pv-cat"></p>
+    <h3 id="pv-title"></h3>
+    <p class="pv-price" id="pv-price"></p>
+    <a class="btn" id="pvChoose" href="#order">Choose this design</a>
+  </div>
+</dialog>
 
 <script src="script.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
